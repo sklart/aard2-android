@@ -77,6 +77,17 @@ is missing a quantity used in that language, otherwise the app will crash
 <string name="setting_ui_theme_light">Chiaro</string>
 <string name="setting_ui_theme_dark">Scuro</string>
 <string name="setting_ui_theme_system">Come il dispositivo</string>
+<string name="action_read_aloud">Leggi ad alta voce</string>
+    <string name="action_stop_reading">Interrompi la lettura</string>
+    <string name="action_pause_reading">Metti in pausa la lettura</string>
+    <string name="action_resume_reading">Riprendi la lettura</string>
+    <string name="action_next_paragraph">Paragrafo successivo</string>
+    <string name="action_previous_paragraph">Paragrafo precedente</string>
+    <string name="action_show_reading">Torna al punto in lettura</string>
+    <string name="action_reading_speed">Velocità di lettura: %1$s</string>
+    <string name="msg_tts_unavailable">La sintesi vocale non è disponibile</string>
+    <string name="msg_tts_no_voice">Nessuna voce di sintesi disponibile: %1$s</string>
+    <string name="msg_nothing_to_read">Niente da leggere</string>
 <string name="action_load_remote_content">Carica contenuto remoto</string>
 <string name="setting_use_volume_for_nav">Usare i tasti del volume per la navigazione</string>
 <string name="setting_auto_fullscreen_landscape">Passare automaticamente a schermo intero in orizzontale</string>
@@ -103,9 +114,27 @@ is missing a quantity used in that language, otherwise the app will crash
     <string name="blob_descriptor_removed">«%1$s» rimosso</string>
     <string name="blob_descriptor_unknown_dictionary">Dizionario sconosciuto</string>
     <string name="blob_descriptor_dictionary_unavailable">Dizionario non disponibile: %1$s</string>
+    <string name="orphaned_gone">Il dizionario di questa voce non è aperto, quindi l\'articolo non può essere mostrato.</string>
+    <string name="orphaned_not_found">Questo articolo non è stato trovato in %1$s, la versione attuale di questo dizionario, oppure lì ci sono più articoli con questo titolo.</string>
+    <string name="orphaned_unavailable">Il dizionario di questa voce è nell\'elenco dei dizionari, ma non è stato possibile aprirlo.</string>
+    <string name="orphaned_lookup">Cerca</string>
+    <string name="orphaned_move">Sposta le voci di questo dizionario in…</string>
+    <string name="orphaned_move_to">Sposta le voci in</string>
+    <string name="orphaned_moved">Voci spostate: %1$d di %2$d</string>
+    <string name="orphaned_moving">Spostamento delle voci…</string>
+    <plurals name="orphaned_move_confirm">
+        <item quantity="one">Spostare %1$,d voce da «%2$s» a «%3$s»?</item>
+        <item quantity="other">Spostare %1$,d voci da «%2$s» a «%3$s»?</item>
+    </plurals>
+    <string name="orphaned_remove_all">Rimuovi %1$s di questo dizionario</string>
+    <string name="orphaned_remove_this">Rimuovi questa voce</string>
     <string name="dictionaries_closed">«%1$s» chiuso</string>
     <string name="dictionary_drag_handle">Trascina per riordinare</string>
     <string name="dictionary_use_for_random">Usa per la ricerca casuale</string>
+    <string name="dictionary_uri_missing">mancante</string>
+    <string name="dictionary_uri_about">L\'uri è l\'identificatore logico del dizionario. Segnalibri, cronologia e stile scelto sono memorizzati per uri, quindi passano a una versione più recente del dizionario. I file con la stessa uri sono trattati come lo stesso dizionario, ad es. i suoi volumi o una nuova edizione.</string>
+    <string name="dictionary_uri_none">«%1$s» non ha il tag uri.</string>
+    <string name="dictionary_uri_none_tips">Senza uri si usa invece l\'id del file, che è diverso in ogni versione, quindi non passa nulla. Per spostare manualmente segnalibri e cronologia in una versione più recente, sovrascrivi questo file con la versione più recente, mantenendone nome e cartella, oppure, dopo aver rimosso questo file, apri uno dei suoi segnalibri e usa «Sposta le voci di questo dizionario in…».</string>
     <string name="scroll_to_top">Scorri in cima</string>
     <string name="setting_auto_paste">Incolla automaticamente dagli appunti</string>
 </resources>
