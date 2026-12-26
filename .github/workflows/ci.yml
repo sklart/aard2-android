@@ -1,0 +1,41 @@
+name: Aard2 Android CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: aard2-android
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check out source dependencies
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          manifest = Path("aard2-android/source-deps.json")
+          for dep in json.loads(manifest.read_text(encoding="utf-8")):
+              name = dep["name"]
+              subprocess.run(["git", "clone", "--no-checkout", dep["repo"], name], check=True)
+              subprocess.run(["git", "-C", name, "checkout", "--detach", dep["sha"]], check=True)
+          PY
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Install Android SDK packages
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
+      - name: Build debug APK and run unit tests
+        working-directory: aard2-android
+        run: ./gradlew --no-daemon assembleDebug testDebugUnitTest :slobj:test :slobber:test
